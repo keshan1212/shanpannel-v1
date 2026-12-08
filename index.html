@@ -1,0 +1,318 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SHANPANNEL | Premium Panel</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #450817, #10070d 55%, #050507);
+  color: white;
+  font-family: Arial, sans-serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px 15px;
+}
+
+.container {
+  width: 100%;
+  max-width: 750px;
+  text-align: center;
+}
+
+.logo {
+  width: 125px;
+  height: 125px;
+  margin: auto auto 25px;
+  border: 2px solid #ff1744;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  color: white;
+  font-size: 42px;
+  font-weight: 900;
+  text-shadow: 0 0 20px red;
+  box-shadow: 0 0 40px #ff174455;
+}
+
+h1 {
+  font-size: clamp(38px, 9vw, 65px);
+  font-weight: 900;
+  margin: 0;
+  letter-spacing: 3px;
+}
+
+h1 span {
+  color: #ff1744;
+}
+
+.subtitle {
+  color: #aaa;
+  letter-spacing: 6px;
+  margin: 25px 0 40px;
+  font-size: 13px;
+}
+
+.panel {
+  background: linear-gradient(145deg,#201c27,#0b0a10);
+  border: 1px solid #39313f;
+  border-radius: 28px;
+  padding: 35px;
+  box-shadow: 0 0 40px #ff174422;
+  text-align: left;
+}
+
+.panel-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 25px;
+  gap: 10px;
+}
+
+.label {
+  color: #aaa;
+  font-size: 14px;
+  letter-spacing: 5px;
+  font-weight: bold;
+}
+
+.secured {
+  color: #00e68a;
+  border: 1px solid #00b86b;
+  padding: 10px 14px;
+  border-radius: 25px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.input-box {
+  display: flex;
+  background: #050509;
+  border: 1px solid #38313f;
+  border-radius: 17px;
+  overflow: hidden;
+}
+
+input {
+  width: 100%;
+  min-width: 0;
+  padding: 22px 15px;
+  background: transparent;
+  color: white;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+input::placeholder {
+  color: #666;
+}
+
+.paste {
+  background: #17141d;
+  color: white;
+  border: none;
+  border-left: 1px solid #38313f;
+  padding: 0 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.status {
+  background: #082518;
+  border: 1px solid #00e68a;
+  padding: 20px;
+  margin-top: 28px;
+  border-radius: 10px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.status-icon {
+  background: #16a45e;
+  border-radius: 50%;
+  padding: 10px;
+  font-size: 22px;
+}
+
+.status small {
+  display: block;
+  color: #aaa;
+  margin-top: 5px;
+  line-height: 1.5;
+}
+
+.unlock {
+  width: 100%;
+  padding: 23px;
+  margin-top: 38px;
+  border: none;
+  border-radius: 17px;
+  color: white;
+  background: linear-gradient(180deg,#ff3155,#d00030);
+  font-size: 19px;
+  font-weight: 900;
+  letter-spacing: 7px;
+  cursor: pointer;
+  box-shadow: 0 10px 30px #ff174444;
+}
+
+.unlock:hover {
+  filter: brightness(1.15);
+}
+
+.footer {
+  margin-top: 30px;
+  color: #777;
+  font-size: 12px;
+  letter-spacing: 2px;
+  line-height: 2;
+}
+
+@media(max-width:480px) {
+  .panel {
+    padding: 23px 17px;
+  }
+
+  .panel-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .subtitle {
+    letter-spacing: 3px;
+  }
+
+  input {
+    font-size: 13px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <div class="logo">SP</div>
+
+  <h1>SHAN<span>PANNEL</span></h1>
+
+  <p class="subtitle">
+    PREMIUM ACCESS PANEL
+  </p>
+
+  <div class="panel">
+
+    <div class="panel-header">
+      <div class="label">ACCESS KEY</div>
+      <div class="secured">● DEMO MODE</div>
+    </div>
+
+    <div class="input-box">
+      <input
+        id="key"
+        type="text"
+        placeholder="SHAN-XXXX-XXXX"
+      >
+
+      <button class="paste" onclick="pasteKey()">
+        PASTE
+      </button>
+    </div>
+
+    <div class="status">
+      <div class="status-icon" id="icon">✓</div>
+
+      <div>
+        <strong id="message">
+          Demo Verification Ready
+        </strong>
+
+        <small id="detail">
+          No key is sent or stored.
+        </small>
+      </div>
+    </div>
+
+    <button class="unlock" onclick="unlock()">
+      UNLOCK
+    </button>
+
+  </div>
+
+  <div class="footer">
+    SHANPANNEL PREMIUM PANEL<br>
+    DEMO WEBSITE
+  </div>
+
+</div>
+
+<script>
+
+async function pasteKey() {
+  try {
+    const text = await navigator.clipboard.readText();
+
+    if (!text) throw new Error();
+
+    document.getElementById("key").value = text;
+
+    showStatus(
+      "Text Pasted Successfully",
+      "Demo only. Nothing was submitted.",
+      true
+    );
+
+  } catch {
+    showStatus(
+      "Paste Unavailable",
+      "Please paste your text manually.",
+      false
+    );
+  }
+}
+
+function showStatus(message, detail, success) {
+  document.getElementById("message").innerText = message;
+  document.getElementById("detail").innerText = detail;
+  document.getElementById("icon").innerText =
+    success ? "✓" : "!";
+}
+
+function unlock() {
+  const key = document.getElementById("key").value.trim();
+
+  if (!key) {
+    showStatus(
+      "Please Enter Demo Text",
+      "Enter some text to see the demo interaction.",
+      false
+    );
+    return;
+  }
+
+  showStatus(
+    "Demo Complete!",
+    "Preview completed. No real access was granted.",
+    true
+  );
+}
+
+</script>
+
+</body>
+</html>
